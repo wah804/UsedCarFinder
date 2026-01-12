@@ -3,29 +3,25 @@ $text-color: #333;
 $bg-overlay: rgba(255, 255, 255, 0.9);
 $disabled-bg: #e9ecef;
 $disabled-text: #6c757d;
-
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
-
 body, html {
   height: 100%;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
-
 .app-background {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background-image: url('../../images/car-finder-bg.jpg'); /* Adjust path relative to where css is compiled or verify loader */
+  background-image: url('../../images/car-finder-bg.jpg');
   background-size: cover;
   background-position: center;
   z-index: -1;
-  
   /* Add a dark overlay to make text readable */
   &::after {
     content: '';
@@ -37,7 +33,6 @@ body, html {
     background: rgba(0, 0, 0, 0.4); 
   }
 }
-
 .container {
   display: flex;
   flex-direction: column;
@@ -46,25 +41,21 @@ body, html {
   height: 100%;
   padding: 20px;
 }
-
 header {
   text-align: center;
   color: white;
   margin-bottom: 2rem;
   text-shadow: 0 2px 4px rgba(0,0,0,0.5);
-
   h1 {
     font-size: 2.5rem;
     margin-bottom: 0.5rem;
     font-weight: 700;
   }
-  
   p {
     font-size: 1.2rem;
     opacity: 0.9;
   }
 }
-
 .finder-interface {
   background: $bg-overlay;
   padding: 2.5rem;
@@ -74,14 +65,12 @@ header {
   max-width: 450px;
   backdrop-filter: blur(10px);
 }
-
 .form-group {
   margin-bottom: 1.5rem;
 
   &:last-child {
     margin-bottom: 0;
   }
-
   label {
     display: block;
     margin-bottom: 0.5rem;
@@ -91,7 +80,6 @@ header {
     text-transform: uppercase;
     letter-spacing: 0.5px;
   }
-
   select {
     width: 100%;
     padding: 12px;
@@ -106,13 +94,11 @@ header {
     background-position: right 1rem center;
     background-size: 1em;
     transition: all 0.2s ease;
-
     &:focus {
       outline: none;
       border-color: $primary-color;
       box-shadow: 0 0 0 3px rgba($primary-color, 0.2);
     }
-
     &:disabled {
       background-color: $disabled-bg;
       color: $disabled-text;

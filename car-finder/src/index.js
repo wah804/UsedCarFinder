@@ -1,4 +1,5 @@
-// Imports
+// Imports your scss stylesheet
+import './styles/normalize.css';
 import './styles/index.scss';
 import carData from '../car-dataset.json';
 
@@ -18,12 +19,10 @@ function init() {
   populateYears();
   attachEventListeners();
 }
-
 // 1. Populate Years
 function populateYears() {
   // Get unique years, sort descending
   const years = [...new Set(carData.map(car => car.year))].sort((a, b) => b - a);
-  
   years.forEach(year => {
     const option = document.createElement('option');
     option.value = year;
@@ -31,52 +30,42 @@ function populateYears() {
     yearSelect.appendChild(option);
   });
 }
-
 // 2. Populate Makes (dependent on Year)
 function populateMakes(year) {
   // Reset Makes
   makeSelect.innerHTML = '<option value="">Select Make</option>';
   makeSelect.disabled = true;
-  
-  // Reset Models (cascade)
+  // Reset Models
   modelSelect.innerHTML = '<option value="">Select Model</option>';
   modelSelect.disabled = true;
-
   if (!year) return;
-
   // Filter cars by year, get unique makes
   const makes = [...new Set(
     carData
       .filter(car => car.year === parseInt(year))
       .map(car => car.Manufacturer)
   )].sort();
-
   // Populate options
   makes.forEach(make => {
     const option = document.createElement('option');
     option.value = make;
-    option.textContent = make; // Capitalize if needed, though dataset seems mixed
+    option.textContent = make;
     makeSelect.appendChild(option);
   });
-
   makeSelect.disabled = false;
 }
-
-// 3. Populate Models (dependent on Year AND Make)
+// 3. Populate Models (dependent on Year and Make)
 function populateModels(year, make) {
   // Reset Models
   modelSelect.innerHTML = '<option value="">Select Model</option>';
   modelSelect.disabled = true;
-
   if (!year || !make) return;
-
   // Filter cars, get unique models
   const models = [...new Set(
     carData
       .filter(car => car.year === parseInt(year) && car.Manufacturer === make)
       .map(car => car.model)
   )].sort();
-
   // Populate options
   models.forEach(model => {
     const option = document.createElement('option');
@@ -84,10 +73,8 @@ function populateModels(year, make) {
     option.textContent = model;
     modelSelect.appendChild(option);
   });
-
   modelSelect.disabled = false;
 }
-
 // 4. Handle Final Selection
 function handleFinalSelection(year, make, model) {
   if (!year || !make || !model) return;
@@ -98,7 +85,6 @@ function handleFinalSelection(year, make, model) {
     car.Manufacturer === make && 
     car.model === model
   );
-
   console.log('--- Car Details Selected ---');
   console.log(`Year: ${year}, Make: ${make}, Model: ${model}`);
   console.log('Matching Entries:', matchingCars);
@@ -111,7 +97,6 @@ function handleFinalSelection(year, make, model) {
 
 // Event Listeners
 function attachEventListeners() {
-  
   // Year Change
   yearSelect.addEventListener('change', (e) => {
     selectedYear = e.target.value;
@@ -119,20 +104,17 @@ function attachEventListeners() {
     selectedModel = null;
     populateMakes(selectedYear);
   });
-
   // Make Change
   makeSelect.addEventListener('change', (e) => {
     selectedMake = e.target.value;
     selectedModel = null;
     populateModels(selectedYear, selectedMake);
   });
-
   // Model Change
   modelSelect.addEventListener('change', (e) => {
     selectedModel = e.target.value;
     handleFinalSelection(selectedYear, selectedMake, selectedModel);
   });
 }
-
 // Start
 init();
